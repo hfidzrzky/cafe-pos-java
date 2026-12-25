@@ -73,16 +73,16 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 - **Boleh langsung dikerjakan paralel:** Ya
 
 ### Checklist
-- [ ] Implementasikan `Order.addItem(MenuItem item, int qty, String notes)`:
+- [x] Implementasikan `Order.addItem(MenuItem item, int qty, String notes)`:
   - Validasi `item != null` dan `qty > 0`.
   - Gunakan defensive copy (`item.copy()`) dan simpan `unitPriceSnapshot` dari `calculateFinalPrice()`.
   - Gabungkan kuantitas hanya jika `menuId`, `customizationSummary`, dan `notes` identik; selain itu buat baris `OrderItem` baru.
-- [ ] Implementasikan `Order.removeItem(int index)` dengan validasi batas index.
-- [ ] Implementasikan `Order.getSubtotal()` dan `Order.calculateTotal(long discountAmount, double taxRate)` sesuai rumus PRD:
+- [x] Implementasikan `Order.removeItem(int index)` dengan validasi batas index.
+- [x] Implementasikan `Order.getSubtotal()` dan `Order.calculateTotal(long discountAmount, double taxRate)` sesuai rumus PRD:
   - `taxableBase = Math.max(0L, subtotal - clamp(discountAmount, 0L, subtotal))`
   - `taxAmount = Math.round(taxableBase * taxRate)`
   - `totalAmount = taxableBase + taxAmount`
-- [ ] Implementasikan `OrderService`:
+- [x] Implementasikan `OrderService`:
   - `startNewOrder(User user)` (buat `orderId` unik, status `DRAFT`, reset diskon ke `NoDiscount`)
   - `addItemToOrder(MenuItem customizedItem, int qty, String notes)` (cek stok katalog di `menuRepository`)
   - `removeItem(int index)`

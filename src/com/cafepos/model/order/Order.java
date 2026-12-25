@@ -1,11 +1,14 @@
 package com.cafepos.model.order;
 
+import com.cafepos.model.menu.DrinkItem;
+import com.cafepos.model.menu.FoodItem;
 import com.cafepos.model.menu.MenuItem;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Entitas transaksi utama (Composition: memiliki List<OrderItem>).
@@ -63,30 +66,114 @@ public class Order {
     }
 
     public void addItem(MenuItem item, int qty, String notes) {
-        // TODO - Anggota 3: buat defensive copy, snapshot harga via calculateFinalPrice(),
-        // dan hanya gabungkan item jika menuId + kustomisasi + notes identik (AUD-05, AUD-08)
-        throw new UnsupportedOperationException("TODO - Anggota 3: implement Order.addItem(MenuItem, int, String)");
+        if (item == null) {
+            throw new IllegalArgumentException("MenuItem tidak boleh null.");
+        }
+        if (qty <= 0) {
+            throw new IllegalArgumentException("Kuantitas item harus > 0.");
+        }
+
+        // Defensive copy agar objek katalog asli tidak termutasi oleh transaksi
+        // (AUD-05)
+        MenuItem copiedItem = copyMenuItem(item);
+        long unitPriceSnapshot = copiedItem.calculateFinalPrice();
+        String customizationSummary = buildCustomizationSummary(copiedItem);
+        String normalizedNotes = (notes != null) ? notes.trim() : "";
+
+        // Gabungkan kuantitas hanya jika menuId, kustomisasi, dan notes identik
+        // (AUD-08)
+        for (OrderItem existing : items) {
+            boolean sameMenu = Objects.equals(existing.getMenuItem().getId(), copiedItem.getId());
+            boolean sameCustom = Objects.equals(existing.getCustomizationSummary(), customizationSummary);
+            boolean sameNotes = Objects.equals(existing.getNotes(), normalizedNotes);
+            if (sameMenu && sameCustom && sameNotes) {
+                existing.setQuantity(existing.getQuantity() + qty);
+                getSubtotal();
+                return;
+            }
+        }
+
+        items.add(new OrderItem(copiedItem, qty, normalizedNotes, customizationSummary, unitPriceSnapshot));
+        getSubtotal();
     }
 
     public void removeItem(int index) {
-        // TODO - Anggota 3: validasi index dan hapus baris item dari keranjang
-        throw new UnsupportedOperationException("TODO - Anggota 3: implement Order.removeItem(int)");
+        if (index < 0 || index >= items.size()) {
+            throw new IllegalArgumentException("Index item tidak valid: " + index);
+        }
+        items.remove(index);
+        getSubtotal();
     }
 
     public long getSubtotal() {
-        // TODO - Anggota 3: jumlahkan OrderItem.getLineTotal() dan simpan ke field subtotal
-        throw new UnsupportedOperationException("TODO - Anggota 3: implement Order.getSubtotal()");
+        long sum = 0L;
+        for (OrderItem item : items) {
+            sum += item.getLineTotal();
+        }
+        this.subtotal = sum;
+        return this.subtotal;
     }
 
     /**
      * Menghitung total akhir berdasarkan rumus AUD-06:
      * taxableBase = max(0, subtotal - clamp(discountAmount, 0, subtotal))
-     * taxAmount   = round(taxableBase * taxRate)
+     * taxAmount = round(taxableBase * taxRate)
      * totalAmount = taxableBase + taxAmount
      */
     public long calculateTotal(long discountAmount, double taxRate) {
-        // TODO - Anggota 3: terapkan rumus AUD-06 dan update field subtotal/discount/tax/total
-        throw new UnsupportedOperationException("TODO - Anggota 3: implement Order.calculateTotal(long, double)");
+        if (taxRate < 0.0) {
+            throw new IllegalArgumentException("Tarif pajak tidak boleh negatif.");
+        }
+        long currentSubtotal = getSubtotal();
+        long clampedDiscount = Math.min(Math.max(0L, discountAmount), currentSubtotal);
+        long taxableBase = Math.max(0L, currentSubtotal - clampedDiscount);
+
+        this.discountAmount = clampedDiscount;
+        this.taxRate = taxRate;
+        this.taxAmount = Math.round(taxableBase * taxRate);
+        this.totalAmount = taxableBase + this.taxAmount;
+        return this.totalAmount;
+    }
+
+    private MenuItem copyMenuItem(MenuItem source) {
+        if (source instanceof DrinkItem drink) {
+            return drink.copy();
+        }
+        if (source instanceof FoodItem food) {
+            return food.copy();
+        }
+        return source;
+    }
+
+    private String buildCustomizationSummary(MenuItem item) {
+        if (item instanceof DrinkItem drink) {
+            StringBuilder summary = new StringBuilder();
+            summary.append(drink.getTemperature())
+                    .append(" ")
+                    .append(drink.getSize());
+            if (drink.getSugarLevel() != null && !drink.getSugarLevel().isBlank()) {
+                summary.append(", Sugar: ").append(drink.getSugarLevel().trim());
+            }
+            if (drink.getAddOns() != null && !drink.getAddOns().isEmpty()) {
+                summary.append(", Add-ons: ");
+                for (int i = 0; i < drink.getAddOns().size(); i++) {
+                    if (i > 0) {
+                        summary.append("/");
+                    }
+                    summary.append(drink.getAddOns().get(i).getName());
+                }
+            }
+            return summary.toString();
+        }
+        if (item instanceof FoodItem food) {
+            StringBuilder summary = new StringBuilder();
+            summary.append(food.isHeated() ? "Heated" : "Normal");
+            if (food.getServingNote() != null && !food.getServingNote().isBlank()) {
+                summary.append(", ").append(food.getServingNote().trim());
+            }
+            return summary.toString();
+        }
+        return "";
     }
 
     public String getOrderId() {
@@ -145,7 +232,7 @@ public class Order {
     }
 
     public void setPaymentDetails(String paymentMethodName, long amountPaid,
-                                  long changeAmount, String paymentReference) {
+            long changeAmount, String paymentReference) {
         this.paymentMethodName = (paymentMethodName != null) ? paymentMethodName : "";
         this.amountPaid = amountPaid;
         this.changeAmount = changeAmount;
