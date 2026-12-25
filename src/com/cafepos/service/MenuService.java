@@ -4,7 +4,9 @@ import com.cafepos.exception.UnauthorizedAccessException;
 import com.cafepos.model.menu.MenuItem;
 import com.cafepos.repository.MenuRepository;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Orkestrasi katalog menu, pencarian, filter kategori, dan mutasi stok/harga (Manager).
@@ -21,42 +23,85 @@ public class MenuService {
     }
 
     public List<MenuItem> listAvailableMenu() {
-        // TODO - Anggota 2: kembalikan daftar menu aktif
-        throw new UnsupportedOperationException("TODO - Anggota 2: implement MenuService.listAvailableMenu()");
+        List<MenuItem> available = new ArrayList<>();
+        for (MenuItem item : menuRepository.findAll()) {
+            if (item.isActive()) {
+                available.add(item);
+            }
+        }
+        return available;
     }
 
     public List<MenuItem> filterByCategory(String category) {
-        // TODO - Anggota 2: panggil menuRepository.findByCategory(category)
-        throw new UnsupportedOperationException("TODO - Anggota 2: implement MenuService.filterByCategory()");
+        if (category == null || category.isBlank()) {
+            throw new IllegalArgumentException("Kategori menu tidak boleh kosong.");
+        }
+        List<MenuItem> result = new ArrayList<>();
+        for (MenuItem item : menuRepository.findByCategory(category.trim())) {
+            if (item.isActive()) {
+                result.add(item);
+            }
+        }
+        return result;
     }
 
     public List<MenuItem> searchMenu(String keyword) {
-        // TODO - Anggota 2: cari menu berdasarkan kata kunci nama (case-insensitive)
-        throw new UnsupportedOperationException("TODO - Anggota 2: implement MenuService.searchMenu()");
+        if (keyword == null || keyword.isBlank()) {
+            return listAvailableMenu();
+        }
+        String normalized = keyword.trim().toLowerCase(Locale.ROOT);
+        List<MenuItem> result = new ArrayList<>();
+        for (MenuItem item : menuRepository.findAll()) {
+            if (item.isActive() && item.getName().toLowerCase(Locale.ROOT).contains(normalized)) {
+                result.add(item);
+            }
+        }
+        return result;
     }
 
     public void addMenu(MenuItem item) throws UnauthorizedAccessException {
         authService.requireManagerRole();
-        // TODO - Anggota 2: simpan item baru ke menuRepository
-        throw new UnsupportedOperationException("TODO - Anggota 2: implement MenuService.addMenu()");
+        if (item == null) {
+            throw new IllegalArgumentException("Item menu tidak boleh null.");
+        }
+        menuRepository.save(item);
     }
 
     public void updatePrice(String menuId, long newPrice) throws UnauthorizedAccessException {
         authService.requireManagerRole();
-        // TODO - Anggota 2: validasi harga >= 0, perbarui item di menuRepository
-        throw new UnsupportedOperationException("TODO - Anggota 2: implement MenuService.updatePrice()");
+        if (newPrice < 0L) {
+            throw new IllegalArgumentException("Harga menu tidak boleh negatif.");
+        }
+        MenuItem item = findRequiredMenu(menuId);
+        item.setBasePrice(newPrice);
+        menuRepository.update(item);
     }
 
     public void restockMenu(String menuId, int qty) throws UnauthorizedAccessException {
         authService.requireManagerRole();
-        // TODO - Anggota 2: panggil item.restock(qty) dan menuRepository.update(item)
-        throw new UnsupportedOperationException("TODO - Anggota 2: implement MenuService.restockMenu()");
+        if (qty <= 0) {
+            throw new IllegalArgumentException("Jumlah restock harus > 0.");
+        }
+        MenuItem item = findRequiredMenu(menuId);
+        item.restock(qty);
+        menuRepository.update(item);
     }
 
     public boolean deleteMenu(String menuId) throws UnauthorizedAccessException {
         authService.requireManagerRole();
-        // TODO - Anggota 2: nonaktifkan atau hapus menu melalui menuRepository
-        throw new UnsupportedOperationException("TODO - Anggota 2: implement MenuService.deleteMenu()");
+        if (menuId == null || menuId.isBlank()) {
+            throw new IllegalArgumentException("ID menu tidak boleh kosong.");
+        }
+        return menuRepository.deleteById(menuId.trim());
+    }
+
+    private MenuItem findRequiredMenu(String menuId) {
+        if (menuId == null || menuId.isBlank()) {
+            throw new IllegalArgumentException("ID menu tidak boleh kosong.");
+        }
+        return menuRepository.findById(menuId.trim())
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Menu dengan ID '" + menuId.trim() + "' tidak ditemukan."));
     }
 
     protected MenuRepository getMenuRepository() {
