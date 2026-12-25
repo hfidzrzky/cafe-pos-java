@@ -1,0 +1,1 @@
+# Keeps the receipts directory tracked in Git while ignoring generated *.txt receipts.

@@ -1,0 +1,25 @@
+# Build output
+out/
+bin/
+*.class
+*.jar
+
+# Generated receipts (demo runtime output)
+receipts/*.txt
+!receipts/.gitkeep
+
+# IDE / Editor
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+*.tmp
