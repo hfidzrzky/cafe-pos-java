@@ -46,10 +46,10 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 - **Boleh langsung dikerjakan paralel:** Ya
 
 ### Checklist
-- [ ] Implementasikan `DrinkItem.calculateFinalPrice()` (`basePrice + size.getExtraPrice() + total extraPrice addOns`).
-- [ ] Implementasikan `FoodItem.calculateFinalPrice()` (mengembalikan `basePrice`, tanpa `addOns`).
-- [ ] Lengkapi `toString()` yang rapi pada `DrinkItem` dan `FoodItem` untuk tampilan CLI.
-- [ ] Implementasikan method `MenuService`:
+- [x] Implementasikan `DrinkItem.calculateFinalPrice()` (`basePrice + size.getExtraPrice() + total extraPrice addOns`).
+- [x] Implementasikan `FoodItem.calculateFinalPrice()` (mengembalikan `basePrice`, tanpa `addOns`).
+- [x] Lengkapi `toString()` yang rapi pada `DrinkItem` dan `FoodItem` untuk tampilan CLI.
+- [x] Implementasikan method `MenuService`:
   - `listAvailableMenu()` (hanya menu aktif)
   - `filterByCategory(String category)`
   - `searchMenu(String keyword)` (case-insensitive)
@@ -57,7 +57,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
   - `updatePrice(String menuId, long newPrice)` (tolak harga negatif)
   - `restockMenu(String menuId, int qty)` (tolak qty <= 0)
   - `deleteMenu(String menuId)`
-- [ ] Pastikan `copy()` pada `DrinkItem` dan `FoodItem` menghasilkan salinan independen (tidak memutasi objek katalog).
+- [x] Pastikan `copy()` pada `DrinkItem` dan `FoodItem` menghasilkan salinan independen (tidak memutasi objek katalog).
 
 ### Definition of Done
 - `TC-04` terpenuhi: harga negatif dan stok minus ditolak dengan `IllegalArgumentException`.

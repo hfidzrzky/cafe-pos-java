@@ -28,8 +28,11 @@ public class DrinkItem extends MenuItem {
 
     @Override
     public long calculateFinalPrice() {
-        // TODO - Anggota 2: basePrice + size.getExtraPrice() + total extraPrice dari addOns
-        throw new UnsupportedOperationException("TODO - Anggota 2: implement DrinkItem.calculateFinalPrice()");
+        long total = getBasePrice() + size.getExtraPrice();
+        for (AddOn addOn : addOns) {
+            total += addOn.getExtraPrice();
+        }
+        return total;
     }
 
     @Override
@@ -78,5 +81,22 @@ public class DrinkItem extends MenuItem {
 
     public void clearAddOns() {
         addOns.clear();
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("[%s] %s - Rp %d (%s, %s, Gula: %s, stok: %d)",
+                getId(), getName(), calculateFinalPrice(), size, temperature, sugarLevel, getStock()));
+        if (!addOns.isEmpty()) {
+            sb.append(" + Add-On: ");
+            for (int i = 0; i < addOns.size(); i++) {
+                if (i > 0) {
+                    sb.append(", ");
+                }
+                sb.append(addOns.get(i).toString());
+            }
+        }
+        return sb.toString();
     }
 }

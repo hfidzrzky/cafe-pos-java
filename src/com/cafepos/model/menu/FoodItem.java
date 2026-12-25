@@ -18,8 +18,7 @@ public class FoodItem extends MenuItem {
 
     @Override
     public long calculateFinalPrice() {
-        // TODO - Anggota 2: kembalikan basePrice (atau aturan khusus jika diperlukan)
-        throw new UnsupportedOperationException("TODO - Anggota 2: implement FoodItem.calculateFinalPrice()");
+        return getBasePrice();
     }
 
     @Override
@@ -44,5 +43,17 @@ public class FoodItem extends MenuItem {
 
     public void setServingNote(String servingNote) {
         this.servingNote = (servingNote != null) ? servingNote : "";
+    }
+
+    @Override
+    public String toString() {
+        String heatedLabel = heated ? "Hangat" : "Suhu Ruang";
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("[%s] %s - Rp %d (%s, stok: %d)",
+                getId(), getName(), calculateFinalPrice(), heatedLabel, getStock()));
+        if (!servingNote.isEmpty()) {
+            sb.append(" - Catatan: ").append(servingNote);
+        }
+        return sb.toString();
     }
 }
