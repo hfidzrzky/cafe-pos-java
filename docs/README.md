@@ -39,14 +39,14 @@ java -cp out com.cafepos.Main
 - `docs/` — PRD, README, dan UML Class Diagram (Mermaid)
 
 ## Pembagian Jobdesk Tim (6 Orang)
-| Anggota | Peran | Ownership File / Package | Branch Disarankan |
-| :--- | :--- | :--- | :--- |
-| Anggota 1 | Tech Lead & Integrator | `Main.java`, `config/`, `exception/`, `seed/`, `docs/README.md` | `main` / `dev` / `chore/setup` |
-| Anggota 2 | Domain Menu & Katalog | `model/menu/`, `model/enums/DrinkSize.java`, `model/enums/Temperature.java`, `service/MenuService.java` | `feat/menu` |
-| Anggota 3 | Engine Transaksi | `model/order/`, `service/OrderService.java` | `feat/order` |
-| Anggota 4 | Payment, Promo & Struk | `payment/`, `discount/`, `service/ReceiptService.java` | `feat/payment` |
-| Anggota 5 | Auth, Storage & Laporan | `model/user/`, `model/enums/UserRole.java`, `repository/`, `service/AuthService.java`, `service/ReportService.java` | `feat/storage` |
-| Anggota 6 | UI Layer, QA & UML | `ui/`, `docs/class-diagram.md` | `feat/ui` |
+| Anggota | Nama | NIM | Peran | Ownership File / Package | Branch Disarankan |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Anggota 1 | Muhammad Hafidz Rizki Suparlan | 25552011044 | Tech Lead & Integrator | `Main.java`, `config/`, `exception/`, `seed/`, `docs/README.md`, `docs/TASKS.md` | `main` / `dev` / `chore/setup` |
+| Anggota 2 | Mohammad Rafi Al-Qinthara | 25552011316 | Domain Menu & Katalog | `model/menu/`, `model/enums/DrinkSize.java`, `model/enums/Temperature.java`, `service/MenuService.java` | `feat/menu` |
+| Anggota 3 | Mochammad Dava Ghifary | 25552011317 | Engine Transaksi | `model/order/`, `service/OrderService.java` | `feat/order` |
+| Anggota 4 | Muhammad Hasby Alfuwihabi | 25552011066 | Payment, Promo & Struk | `payment/`, `discount/`, `service/ReceiptService.java` | `feat/payment` |
+| Anggota 5 | Muhamad Yusuf | 25552011061 | Auth, Storage & Laporan | `model/user/`, `model/enums/UserRole.java`, `repository/`, `service/AuthService.java`, `service/ReportService.java` | `feat/storage` |
+| Anggota 6 | Khaeyla Arsya Wijaya | 25552011299 | UI Layer, QA & UML | `ui/`, `docs/class-diagram.md` | `feat/ui` |
 
 ## Aturan Kolaborasi Git
 1. Branch `main`: hanya menerima merge stabil dari `dev`.

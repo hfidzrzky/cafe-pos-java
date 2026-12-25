@@ -18,6 +18,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 1 — Tech Lead & Integrator
 
+- **Nama / NIM:** Muhammad Hafidz Rizki Suparlan (`25552011044`)
 - **Branch:** `main`, `dev`, `chore/setup`
 - **File Ownership:** `Main.java`, `src/com/cafepos/config/AppConfig.java`, `src/com/cafepos/exception/*`, `src/com/cafepos/seed/DataSeeder.java`, `docs/README.md`, `docs/TASKS.md`
 - **Jangan disentuh anggota lain:** `Main.java` dan `DataSeeder.java`
@@ -39,6 +40,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 2 — Domain Menu & Katalog
 
+- **Nama / NIM:** Mohammad Rafi Al-Qinthara (`25552011316`)
 - **Branch:** `feat/menu`
 - **File Ownership:** `src/com/cafepos/model/enums/DrinkSize.java`, `src/com/cafepos/model/enums/Temperature.java`, `src/com/cafepos/model/menu/*`, `src/com/cafepos/service/MenuService.java`
 - **Boleh langsung dikerjakan paralel:** Ya
@@ -65,6 +67,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 3 — Engine Transaksi
 
+- **Nama / NIM:** Mochammad Dava Ghifary (`25552011317`)
 - **Branch:** `feat/order`
 - **File Ownership:** `src/com/cafepos/model/order/*`, `src/com/cafepos/service/OrderService.java`
 - **Boleh langsung dikerjakan paralel:** Ya
@@ -95,6 +98,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 4 — Payment, Promo & Struk
 
+- **Nama / NIM:** Muhammad Hasby Alfuwihabi (`25552011066`)
 - **Branch:** `feat/payment`
 - **File Ownership:** `src/com/cafepos/payment/*`, `src/com/cafepos/discount/*`, `src/com/cafepos/service/ReceiptService.java`
 - **Boleh langsung dikerjakan paralel:** Ya
@@ -118,6 +122,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 5 — Auth, Storage & Laporan
 
+- **Nama / NIM:** Muhamad Yusuf (`25552011061`)
 - **Branch:** `feat/storage`
 - **File Ownership:** `src/com/cafepos/model/enums/UserRole.java`, `src/com/cafepos/model/user/*`, `src/com/cafepos/repository/*`, `src/com/cafepos/service/AuthService.java`, `src/com/cafepos/service/ReportService.java`
 - **Boleh langsung dikerjakan paralel:** Ya
@@ -141,6 +146,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 6 — UI Layer, QA & UML
 
+- **Nama / NIM:** Khaeyla Arsya Wijaya (`25552011299`)
 - **Branch:** `feat/ui`
 - **File Ownership:** `src/com/cafepos/ui/*`, `docs/class-diagram.md`
 - **Boleh langsung dikerjakan paralel:** Ya (langsung susun alur CLI di atas kontrak `service/`)
