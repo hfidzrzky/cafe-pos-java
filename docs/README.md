@@ -2,7 +2,7 @@
 
 Proyek UAS Pemrograman Berorientasi Objek (Java) — Universitas Teknologi Bandung, S1 Teknik Informatika (TIF RP 25D).
 
-Dokumen spesifikasi lengkap dapat dilihat di [PRD.md](PRD.md), checklist task paralel di [TASKS.md](TASKS.md), dan diagram UML di [class-diagram.md](class-diagram.md).
+Dokumen spesifikasi lengkap dapat dilihat di [PRD.md](PRD.md), checklist task paralel di [TASKS.md](TASKS.md), standar kebersihan kode di [CODING_STANDARDS.md](CODING_STANDARDS.md), dan diagram UML di [class-diagram.md](class-diagram.md).
 
 ## Prasyarat
 - **JDK 17+** (disarankan JDK 17 atau JDK 21; proyek dikompilasi dengan `--release 17` sehingga juga berjalan di JDK 25).

@@ -1,6 +1,6 @@
 # Checklist Task Tim — Cafe POS OOP
 
-Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 anggota di tahap implementasi. Seluruh aturan bisnis dan kontrak method merujuk ke [PRD.md](PRD.md) dan [class-diagram.md](class-diagram.md).
+Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 anggota di tahap implementasi. Seluruh aturan bisnis dan kontrak method merujuk ke [PRD.md](PRD.md) dan [class-diagram.md](class-diagram.md), serta standar kebersihan implementasi merujuk ke [CODING_STANDARDS.md](CODING_STANDARDS.md).
 
 ## Aturan Kerja Paralel (Wajib)
 
@@ -23,11 +23,11 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 - **Jangan disentuh anggota lain:** `Main.java` dan `DataSeeder.java`
 
 ### Checklist
-- [ ] Buat initial commit pada branch `main`, lalu buat branch integrasi `dev`.
-- [ ] Implementasikan `DataSeeder.seedIfEmpty()`:
+- [x] Buat initial commit pada branch `main`, lalu buat branch integrasi `dev`.
+- [x] Implementasikan `DataSeeder.seedIfEmpty()`:
   - Seed akun demo (`kasir` / `kasir123` dan `manager` / `manager123`) memakai `AuthService.hashPassword()`.
   - Seed contoh katalog awal (`DrinkItem` dan `FoodItem`) hanya saat repository masih kosong.
-- [ ] Pastikan `Main.java` memanggil `loadFromCsv()`, `seedIfEmpty()`, dan constructor injection dengan urutan yang benar.
+- [x] Pastikan `Main.java` memanggil `loadFromCsv()`, `seedIfEmpty()`, dan constructor injection dengan urutan yang benar.
 - [ ] Review & merge seluruh PR dari Anggota 2–6 ke branch `dev` (cek aturan dependensi & kompilasi).
 - [ ] Merge `dev` ke `main` setelah Tahap 3 (happy path) dan Tahap 4 (QA) lulus.
 
