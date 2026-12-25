@@ -114,14 +114,14 @@ java -cp out com.cafepos.Main
 
 ## Pembagian Tugas Tim (6 Orang)
 
-| Anggota | Peran | Tanggung Jawab Utama | Branch |
-| :--- | :--- | :--- | :--- |
-| **Anggota 1** | Tech Lead & Integrator | `Main.java`, `config/`, `exception/`, `seed/`, review PR & integrasi | `main` / `dev` |
-| **Anggota 2** | Domain Menu & Katalog | `model/menu/`, `DrinkSize`, `Temperature`, `MenuService` | `feat/menu` |
-| **Anggota 3** | Engine Transaksi | `model/order/`, `OrderService` | `feat/order` |
-| **Anggota 4** | Payment, Promo & Struk | `payment/`, `discount/`, `ReceiptService` | `feat/payment` |
-| **Anggota 5** | Auth, Storage & Laporan | `model/user/`, `UserRole`, `repository/`, `AuthService`, `ReportService` | `feat/storage` |
-| **Anggota 6** | UI Layer, QA & UML | `ui/`, pengujian skenario, `docs/class-diagram.md` | `feat/ui` |
+| Anggota | Nama | NIM | Peran | Tanggung Jawab Utama | Branch |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Anggota 1** | Muhammad Hafidz Rizki Suparlan | 25552011044 | Tech Lead & Integrator | `Main.java`, `config/`, `exception/`, `seed/`, review PR & integrasi | `main` / `dev` |
+| **Anggota 2** | Muhammad Hasby Alfuwihabi | 25552011066 | Domain Menu & Katalog | `model/menu/`, `DrinkSize`, `Temperature`, `MenuService` | `feat/menu` |
+| **Anggota 3** | Muhamad Yusuf | 25552011061 | Engine Transaksi | `model/order/`, `OrderService` | `feat/order` |
+| **Anggota 4** | Mochammad Dava Ghifary | 25552011317 | Payment, Promo & Struk | `payment/`, `discount/`, `ReceiptService` | `feat/payment` |
+| **Anggota 5** | Mohammad Rafi Al-Qinthara | 25552011316 | Auth, Storage & Laporan | `model/user/`, `UserRole`, `repository/`, `AuthService`, `ReportService` | `feat/storage` |
+| **Anggota 6** | Khaeyla Arsya Wijaya | 25552011299 | UI Layer, QA & UML | `ui/`, pengujian skenario, `docs/class-diagram.md` | `feat/ui` |
 
 ### Alur Kerja Git Singkat
 1. Ambil perubahan terbaru dari branch `dev` (`git pull origin dev`).
