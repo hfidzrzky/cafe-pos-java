@@ -1,6 +1,6 @@
 # Checklist Task Tim — Cafe POS OOP
 
-Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 anggota di tahap implementasi. Seluruh aturan bisnis dan kontrak method merujuk ke [PRD.md](PRD.md) dan [class-diagram.md](class-diagram.md).
+Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 anggota di tahap implementasi. Seluruh aturan bisnis dan kontrak method merujuk ke [PRD.md](PRD.md) dan [class-diagram.md](class-diagram.md), serta standar kebersihan implementasi merujuk ke [CODING_STANDARDS.md](CODING_STANDARDS.md).
 
 ## Aturan Kerja Paralel (Wajib)
 
@@ -18,16 +18,17 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 1 — Tech Lead & Integrator
 
+- **Nama / NIM:** Muhammad Hafidz Rizki Suparlan (`25552011044`)
 - **Branch:** `main`, `dev`, `chore/setup`
 - **File Ownership:** `Main.java`, `src/com/cafepos/config/AppConfig.java`, `src/com/cafepos/exception/*`, `src/com/cafepos/seed/DataSeeder.java`, `docs/README.md`, `docs/TASKS.md`
 - **Jangan disentuh anggota lain:** `Main.java` dan `DataSeeder.java`
 
 ### Checklist
-- [ ] Buat initial commit pada branch `main`, lalu buat branch integrasi `dev`.
-- [ ] Implementasikan `DataSeeder.seedIfEmpty()`:
+- [x] Buat initial commit pada branch `main`, lalu buat branch integrasi `dev`.
+- [x] Implementasikan `DataSeeder.seedIfEmpty()`:
   - Seed akun demo (`kasir` / `kasir123` dan `manager` / `manager123`) memakai `AuthService.hashPassword()`.
   - Seed contoh katalog awal (`DrinkItem` dan `FoodItem`) hanya saat repository masih kosong.
-- [ ] Pastikan `Main.java` memanggil `loadFromCsv()`, `seedIfEmpty()`, dan constructor injection dengan urutan yang benar.
+- [x] Pastikan `Main.java` memanggil `loadFromCsv()`, `seedIfEmpty()`, dan constructor injection dengan urutan yang benar.
 - [ ] Review & merge seluruh PR dari Anggota 2–6 ke branch `dev` (cek aturan dependensi & kompilasi).
 - [ ] Merge `dev` ke `main` setelah Tahap 3 (happy path) dan Tahap 4 (QA) lulus.
 
@@ -39,6 +40,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 2 — Domain Menu & Katalog
 
+- **Nama / NIM:** Mohammad Rafi Al-Qinthara (`25552011316`)
 - **Branch:** `feat/menu`
 - **File Ownership:** `src/com/cafepos/model/enums/DrinkSize.java`, `src/com/cafepos/model/enums/Temperature.java`, `src/com/cafepos/model/menu/*`, `src/com/cafepos/service/MenuService.java`
 - **Boleh langsung dikerjakan paralel:** Ya
@@ -65,6 +67,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 3 — Engine Transaksi
 
+- **Nama / NIM:** Mochammad Dava Ghifary (`25552011317`)
 - **Branch:** `feat/order`
 - **File Ownership:** `src/com/cafepos/model/order/*`, `src/com/cafepos/service/OrderService.java`
 - **Boleh langsung dikerjakan paralel:** Ya
@@ -95,6 +98,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 4 — Payment, Promo & Struk
 
+- **Nama / NIM:** Muhammad Hasby Alfuwihabi (`25552011066`)
 - **Branch:** `feat/payment`
 - **File Ownership:** `src/com/cafepos/payment/*`, `src/com/cafepos/discount/*`, `src/com/cafepos/service/ReceiptService.java`
 - **Boleh langsung dikerjakan paralel:** Ya
@@ -118,6 +122,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 5 — Auth, Storage & Laporan
 
+- **Nama / NIM:** Muhamad Yusuf (`25552011061`)
 - **Branch:** `feat/storage`
 - **File Ownership:** `src/com/cafepos/model/enums/UserRole.java`, `src/com/cafepos/model/user/*`, `src/com/cafepos/repository/*`, `src/com/cafepos/service/AuthService.java`, `src/com/cafepos/service/ReportService.java`
 - **Boleh langsung dikerjakan paralel:** Ya
@@ -141,6 +146,7 @@ Dokumen ini menjadi daftar tugas tunggal (**SSOT**) untuk pengerjaan paralel 6 a
 
 ## Anggota 6 — UI Layer, QA & UML
 
+- **Nama / NIM:** Khaeyla Arsya Wijaya (`25552011299`)
 - **Branch:** `feat/ui`
 - **File Ownership:** `src/com/cafepos/ui/*`, `docs/class-diagram.md`
 - **Boleh langsung dikerjakan paralel:** Ya (langsung susun alur CLI di atas kontrak `service/`)
